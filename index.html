@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owl Light — 森林微光手工貓頭鷹香氛蠟燭</title>
+  <meta name="description" content="Owl Light 靈感源於夜林草鴞的心形臉龐，結合手工霧面陶質燭杯與天然森林木質大豆蠟，陪伴你的每一個日與夜。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global SVG Filters for Stippled Botanical Gouache Texture -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="saturate" values="0" in="noise" result="mono" />
+        <feComponentTransfer in="mono" result="grain">
+          <feFuncA type="linear" slope="0.11" />
+        </feComponentTransfer>
+      </filter>
+      <filter id="bark-rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06 0.32" numOctaves="2" result="bark" />
+        <feDisplacementMap in="SourceGraphic" in2="bark" scale="2.2" />
+      </filter>
+      <radialGradient id="day-sun-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.95" />
+        <stop offset="35%" stop-color="#F6F2B8" stop-opacity="0.48" />
+        <stop offset="100%" stop-color="#D7E8A8" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="night-moon-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFF7DC" stop-opacity="0.95" />
+        <stop offset="30%" stop-color="#D6E8D8" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="#3C6B74" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="branch-grad-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#6B4229" />
+        <stop offset="48%" stop-color="#4B2B1A" />
+        <stop offset="100%" stop-color="#2D180E" />
+      </linearGradient>
+      <linearGradient id="branch-grad-warm" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#7B4E31" />
+        <stop offset="55%" stop-color="#53301D" />
+        <stop offset="100%" stop-color="#331C10" />
+      </linearGradient>
+      <linearGradient id="pod-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#D66E43" />
+        <stop offset="55%" stop-color="#B04B2B" />
+        <stop offset="100%" stop-color="#7D2F1B" />
+      </linearGradient>
+      <linearGradient id="wing-outer-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#EAE3D7" />
+        <stop offset="50%" stop-color="#CFC2AE" />
+        <stop offset="100%" stop-color="#A89680" />
+      </linearGradient>
+      <linearGradient id="wing-mid-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9A5B2C" />
+        <stop offset="55%" stop-color="#6E3D1C" />
+        <stop offset="100%" stop-color="#472410" />
+      </linearGradient>
+      <linearGradient id="owl-chest-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FAF4E8" />
+        <stop offset="100%" stop-color="#E5D5BC" />
+      </linearGradient>
+      <linearGradient id="mimosa-flower-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFE066" />
+        <stop offset="65%" stop-color="#F2AA2A" />
+        <stop offset="100%" stop-color="#D96B1E" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Fixed Multi-Layer Illustrated Forest Backdrop -->
+  <div class="forest-backdrop" aria-hidden="true">
+    <div class="sky-layer"></div>
+
+    <!-- Celestial Bodies (Sun in Day, Moon in Night) -->
+    <div class="celestial-layer">
+      <div class="sun-orb"></div>
+      <div class="moon-orb">
+        <span class="moon-crater c1"></span>
+        <span class="moon-crater c2"></span>
+        <span class="moon-crater c3"></span>
+      </div>
+      <!-- Volumetric Dappled Sunbeams / Moonlight Shafts -->
+      <div class="light-shafts">
+        <span class="shaft s1"></span>
+        <span class="shaft s2"></span>
+        <span class="shaft s3"></span>
+        <span class="shaft s4"></span>
+      </div>
+    </div>
+
+    <!-- Far Canopy Parallax Layer (Inspired by Reference 2's Dappled Rainforest) -->
+    <svg class="canopy-layer canopy-far" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <!-- Distant misty trunks -->
+      <g class="far-trunks" opacity="0.28">
+        <path d="M120,-40 L260,940 L195,940 L45,-40 Z" fill="var(--trunk-far)" />
+        <path d="M1280,-40 L1120,940 L1185,940 L1350,-40 Z" fill="var(--trunk-far)" />
+        <path d="M510,-30 L455,940 L495,940 L555,-30 Z" fill="var(--trunk-far)" />
+        <path d="M960,-30 L1020,940 L982,940 L922,-30 Z" fill="var(--trunk-far)" />
+      </g>
+      <!-- Soft sunlit canopy leaf clusters (clover & palmate botanical silhouettes) -->
+      <g class="far-foliage">
+        <g transform="translate(170,130)" fill="var(--leaf-far-1)" opacity="0.45">
+          <ellipse cx="0" cy="-42" rx="22" ry="44" />
+          <ellipse cx="38" cy="-14" rx="22" ry="44" transform="rotate(68 38 -14)" />
+          <ellipse cx="24" cy="34" rx="22" ry="44" transform="rotate(140 24 34)" />
+          <ellipse cx="-26" cy="32" rx="22" ry="44" transform="rotate(-140 -26 32)" />
+          <ellipse cx="-40" cy="-14" rx="22" ry="44" transform="rotate(-68 -40 -14)" />
+        </g>
+        <g transform="translate(1260,180) scale(1.25)" fill="var(--leaf-far-1)" opacity="0.42">
+          <ellipse cx="0" cy="-42" rx="22" ry="44" />
+          <ellipse cx="38" cy="-14" rx="22" ry="44" transform="rotate(68 38 -14)" />
+          <ellipse cx="24" cy="34" rx="22" ry="44" transform="rotate(140 24 34)" />
+          <ellipse cx="-26" cy="32" rx="22" ry="44" transform="rotate(-140 -26 32)" />
+          <ellipse cx="-40" cy="-14" rx="22" ry="44" transform="rotate(-68 -40 -14)" />
+        </g>
+        <g transform="translate(340,740) scale(1.4)" fill="var(--leaf-far-2)" opacity="0.52">
+          <ellipse cx="0" cy="-42" rx="20" ry="42" />
+          <ellipse cx="38" cy="-14" rx="20" ry="42" transform="rotate(68 38 -14)" />
+          <ellipse cx="24" cy="34" rx="20" ry="42" transform="rotate(140 24 34)" />
+          <ellipse cx="-26" cy="32" rx="20" ry="42" transform="rotate(-140 -26 32)" />
+          <ellipse cx="-40" cy="-14" rx="20" ry="42" transform="rotate(-68 -40 -14)" />
+        </g>
+        <g transform="translate(1090,760) scale(1.5)" fill="var(--leaf-far-2)" opacity="0.48">
+          <ellipse cx="0" cy="-42" rx="20" ry="42" />
+          <ellipse cx="38" cy="-14" rx="20" ry="42" transform="rotate(68 38 -14)" />
+          <ellipse cx="24" cy="34" rx="20" ry="42" transform="rotate(140 24 34)" />
+          <ellipse cx="-26" cy="32" rx="20" ry="42" transform="rotate(-140 -26 32)" />
+          <ellipse cx="-40" cy="-14" rx="20" ry="42" transform="rotate(-68 -40 -14)" />
+        </g>
+        <!-- Layered hillside forest undergrowth silhouettes -->
+        <path d="M-20,900 C180,730 420,780 650,835 C920,750 1190,700 1460,820 L1460,920 L-20,920 Z" fill="var(--undergrowth-far)" opacity="0.65" />
+      </g>
+    </svg>
+
+    <!-- Mid Canopy Parallax Layer (Framing Tropical Leaves, Vines & Diagonal Boughs) -->
+    <svg class="canopy-layer canopy-mid" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <!-- Top overhanging canopy vines -->
+      <path class="sway-slow" d="M-20,30 Q360,160 720,40 Q1080,150 1460,10" fill="none" stroke="var(--vine-color)" stroke-width="5" opacity="0.65" />
+      <!-- Upper-right big rainforest palmate fronds (Reference 2 corner framing) -->
+      <g class="sway-gentle" transform="translate(1420,-10)" fill="var(--leaf-mid-dark)">
+        <path d="M0,0 C-140,20 -240,120 -280,235 C-190,190 -90,110 20,75 Z" opacity="0.88" />
+        <path d="M10,40 C-110,95 -200,210 -215,340 C-145,270 -65,180 35,125 Z" opacity="0.78" />
+        <path d="M20,95 C-65,175 -115,295 -100,420 C-55,335 -10,235 40,175 Z" opacity="0.68" />
+      </g>
+      <!-- Upper-left overhanging botanical leaves -->
+      <g class="sway-gentle-alt" transform="translate(-10,-10)" fill="var(--leaf-mid-dark)">
+        <path d="M0,0 C130,30 220,125 250,235 C170,185 85,115 -10,80 Z" opacity="0.82" />
+        <path d="M-5,50 C95,110 165,220 175,335 C115,260 55,180 -15,120 Z" opacity="0.72" />
+      </g>
+      <!-- Lower left & right lush clover-rosette botanical floor (Reference 2 bottom texture) -->
+      <g fill="var(--leaf-mid-light)" opacity="0.45">
+        <circle cx="95" cy="835" r="56" />
+        <circle cx="170" cy="865" r="46" />
+        <circle cx="35" cy="775" r="42" />
+        <circle cx="1340" cy="830" r="64" />
+        <circle cx="1250" cy="870" r="48" />
+        <circle cx="1410" cy="760" r="44" />
+      </g>
+      <!-- Subtle hanging terracotta botanical pods in far corners -->
+      <g class="pod-sway" transform="translate(115,215)">
+        <line x1="0" y1="-28" x2="0" y2="0" stroke="var(--vine-color)" stroke-width="2.5" />
+        <path d="M0,0 C16,18 16,54 0,74 C-16,54 -16,18 0,0 Z" fill="url(#pod-grad)" opacity="0.88" />
+        <path d="M0,4 C7,22 7,52 0,70 M0,4 C-7,22 -7,52 0,70" fill="none" stroke="#5A1E10" stroke-width="1.2" opacity="0.55" />
+      </g>
+      <g class="pod-sway-alt" transform="translate(1320,270) scale(0.92)">
+        <line x1="0" y1="-34" x2="0" y2="0" stroke="var(--vine-color)" stroke-width="2.5" />
+        <path d="M0,0 C16,18 16,54 0,74 C-16,54 -16,18 0,0 Z" fill="url(#pod-grad)" opacity="0.86" />
+        <path d="M0,4 C7,22 7,52 0,70 M0,4 C-7,22 -7,52 0,70" fill="none" stroke="#5A1E10" stroke-width="1.2" opacity="0.55" />
+      </g>
+    </svg>
+
+    <!-- Dynamic Real-Time Atmosphere Canvas (Sunbeams/Pollen/Butterflies/Birds in Day; Stars/Fireflies/Moths/Mist in Night; Owl Feathers) -->
+    <canvas id="forest-canvas"></canvas>
+
+    <!-- Subtle Botanical Paper Stipple Grain Overlay -->
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- Top Navigation & Day/Night Scene Switcher -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-link" aria-label="Owl Light 首頁">
+        <!-- Exact Minimalist Barn-Owl Emblem Matching Brand Logo -->
+        <svg class="brand-emblem" viewBox="0 0 120 96" aria-hidden="true">
+          <path d="M60,82 C28,82 10,56 10,33 C10,16 24,8 39,10 C49,11.5 55,18 60,24 C65,18 71,11.5 81,10 C96,8 110,16 110,33 C110,56 92,82 60,82 Z" fill="var(--logo-fill)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" />
+          <path d="M35,10 C47,10 55,18 60,44 C65,18 73,10 85,10 C75,14 67,19 60,24 C53,19 45,14 35,10 Z" fill="currentColor" />
+          <path d="M46,14 Q60,34 74,14 Q60,52 46,14 Z" fill="currentColor" />
+          <rect x="31" y="34" width="11.5" height="17" rx="5.75" fill="currentColor" />
+          <rect x="77.5" y="34" width="11.5" height="17" rx="5.75" fill="currentColor" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">OWL LIGHT</span>
+          <span class="brand-sub">森光手作香氛燭杯</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="主選單">
+        <a href="#origin">創作緣起</a>
+        <a href="#products">森光產品</a>
+        <a href="#gallery">林間日常</a>
+        <a href="#specs">規格收藏</a>
+      </nav>
+
+      <div class="header-controls">
+        <!-- Day / Night Realistic Forest Mode Toggle -->
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切換日間或夜間森林模式" aria-pressed="false">
+          <span class="toggle-track">
+            <span class="toggle-option opt-day">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4.5" fill="currentColor" fill-opacity="0.25" />
+                <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+              </svg>
+              <span>日間</span>
+            </span>
+            <span class="toggle-option opt-night">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M20.35 14.95A8.5 8.5 0 0 1 9.05 3.65a8.5 8.5 0 1 0 11.3 11.3Z" />
+              </svg>
+              <span>夜間</span>
+            </span>
+            <span class="toggle-thumb" aria-hidden="true"></span>
+          </span>
+        </button>
+
+        <!-- Optional Forest Ambient Sound Toggle (Muted by default) -->
+        <button type="button" class="sound-toggle" id="sound-toggle" aria-label="開啟或關閉森林環境音" aria-pressed="false" title="森林環境音（日間鳥鳴 / 夜間蟲鳴微風）">
+          <svg class="icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            <path d="m21 9-6 6M15 9l6 6" />
+          </svg>
+          <svg class="icon-playing" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M18.5 5.5a9.2 9.2 0 0 1 0 13" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Scrollable World (Contains Both Illustrated Branches & Content Sections) -->
+  <div class="page-world" id="page-world">
+
+    <!-- Document-Space Interactive Tree Branches Layer (Generated & Positioned Across Sections by JS + Static Anchors) -->
+    <div class="branches-layer" id="branches-layer" aria-hidden="true"></div>
+
+    <!-- Illustrated Field Mouse Layer (Appears when Owl spots prey during Idle Hunt!) -->
+    <div class="mouse-stage" id="mouse-stage" aria-hidden="true">
+      <div class="field-mouse" id="field-mouse">
+        <svg viewBox="0 0 92 52" width="68" height="38">
+          <!-- Curled tail -->
+          <path class="mouse-tail" d="M18,34 C5,33 2,21 9,15 C14,11 19,15 15,19" fill="none" stroke="#8C6D58" stroke-width="2.6" stroke-linecap="round" />
+          <!-- Hind leg & front paw -->
+          <ellipse class="mouse-leg-back" cx="28" cy="40" rx="6" ry="3.2" fill="#6E5240" />
+          <ellipse class="mouse-leg-front" cx="56" cy="40" rx="5" ry="2.8" fill="#6E5240" />
+          <!-- Plump illustrated forest mouse body -->
+          <path d="M18,35 C19,20 35,14 52,18 C64,20 75,26 82,31 C76,37 64,40 48,40 C31,40 20,39 18,35 Z" fill="#8B6B54" />
+          <path d="M24,33 C28,24 41,21 54,23 C61,24 67,27 72,30 C62,33 44,35 24,33 Z" fill="#A6856C" opacity="0.65" />
+          <!-- Round ears -->
+          <circle cx="56" cy="15" r="7.5" fill="#765844" />
+          <circle cx="57" cy="15.5" r="4.5" fill="#D59D8A" />
+          <circle cx="64" cy="18" r="6" fill="#8B6B54" />
+          <circle cx="64.5" cy="18.2" r="3.4" fill="#D59D8A" />
+          <!-- Cute eye, pink nose & whiskers -->
+          <circle cx="71" cy="27" r="2.1" fill="#1F1714" />
+          <circle cx="71.6" cy="26.3" r="0.7" fill="#FFF" />
+          <circle cx="82.5" cy="31" r="2.4" fill="#D98982" />
+          <path d="M77,31 L88,28 M77,32.5 L89,33 M76,33.5 L86,37" stroke="#533E31" stroke-width="0.9" stroke-linecap="round" opacity="0.75" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ARTICULATED ILLUSTRATED OWL (Inspired by Reference Image 1)
+         Lives in document space so it perches precisely on branches
+         and flies organically from top to bottom as the user scrolls!
+         ========================================================= -->
+    <div class="owl-actor" id="owl-actor" role="img" aria-label="停落在樹枝上的插畫貓頭鷹" title="點我打聲招呼！">
+      <div class="owl-inner" id="owl-inner">
+        <svg class="owl-svg" viewBox="-210 -155 420 310" width="230" height="170">
+          <!-- Shadow on branch -->
+          <ellipse class="owl-shadow" cx="0" cy="92" rx="34" ry="8" fill="#1A0E07" opacity="0.34" />
+
+          <!-- OUTSTRETCHED LEFT WING (Reference Image 1 Striped Layered Feathers) -->
+          <g class="owl-wing owl-wing-left" id="owl-wing-left">
+            <!-- Outer cream-and-grey barred primaries -->
+            <path d="M-24,-10 C-68,-112 -152,-112 -192,-38 C-204,-14 -202,22 -184,78 C-146,56 -96,42 -36,36 Z" fill="url(#wing-outer-grad)" />
+            <!-- Barred feather stripes (outer) -->
+            <g stroke="#6D5C4D" stroke-width="5.5" stroke-linecap="round" opacity="0.58">
+              <path d="M-56,-84 C-92,-56 -126,-12 -150,48" fill="none" />
+              <path d="M-92,-88 C-128,-54 -156,-4 -172,62" fill="none" />
+              <path d="M-130,-74 C-160,-36 -180,10 -186,68" fill="none" />
+            </g>
+            <!-- Scalloped primary feather tips -->
+            <g fill="#F4EEE3" opacity="0.9">
+              <polygon points="-172,-62 -196,-54 -180,-38" />
+              <polygon points="-186,-32 -206,-20 -190,-6" />
+              <polygon points="-192,2 -208,16 -190,26" />
+              <polygon points="-188,36 -202,52 -182,58" />
+              <polygon points="-176,66 -188,82 -166,76" />
+            </g>
+            <!-- Middle warm brown barred coverts -->
+            <path d="M-22,-2 C-58,-76 -122,-74 -150,-16 C-160,8 -156,36 -140,66 C-102,48 -64,38 -24,32 Z" fill="url(#wing-mid-grad)" />
+            <g stroke="#3B1D0C" stroke-width="4.5" opacity="0.55" fill="none">
+              <path d="M-56,-54 C-86,-32 -108,8 -122,52" />
+              <path d="M-88,-52 C-116,-24 -132,12 -138,58" />
+            </g>
+            <!-- Inner dark scalloped feathers -->
+            <path d="M-18,6 C-42,-42 -84,-42 -102,-4 C-108,16 -102,34 -88,46 C-62,38 -38,34 -18,30 Z" fill="#3E2010" />
+            <g fill="#7A4824" opacity="0.7">
+              <circle cx="-54" cy="-14" r="4" />
+              <circle cx="-72" cy="-4" r="4.2" />
+              <circle cx="-82" cy="14" r="4.2" />
+              <circle cx="-64" cy="18" r="3.8" />
+            </g>
+          </g>
+
+          <!-- OUTSTRETCHED RIGHT WING (Mirrored Reference Image 1 Wings) -->
+          <g class="owl-wing owl-wing-right" id="owl-wing-right">
+            <path d="M24,-10 C68,-112 152,-112 192,-38 C204,-14 202,22 184,78 C146,56 96,42 36,36 Z" fill="url(#wing-outer-grad)" />
+            <g stroke="#6D5C4D" stroke-width="5.5" stroke-linecap="round" opacity="0.58">
+              <path d="M56,-84 C92,-56 126,-12 150,48" fill="none" />
+              <path d="M92,-88 C128,-54 156,-4 172,62" fill="none" />
+              <path d="M130,-74 C160,-36 180,10 186,68" fill="none" />
+            </g>
+            <g fill="#F4EEE3" opacity="0.9">
+              <polygon points="172,-62 196,-54 180,-38" />
+              <polygon points="186,-32 206,-20 190,-6" />
+              <polygon points="192,2 208,16 190,26" />
+              <polygon points="188,36 202,52 182,58" />
+              <polygon points="176,66 188,82 166,76" />
+            </g>
+            <path d="M22,-2 C58,-76 122,-74 150,-16 C160,8 156,36 140,66 C102,48 64,38 24,32 Z" fill="url(#wing-mid-grad)" />
+            <g stroke="#3B1D0C" stroke-width="4.5" opacity="0.55" fill="none">
+              <path d="M56,-54 C86,-32 108,8 122,52" />
+              <path d="M88,-52 C116,-24 132,12 138,58" />
+            </g>
+            <path d="M18,6 C42,-42 84,-42 102,-4 C108,16 102,34 88,46 C62,38 38,34 18,30 Z" fill="#3E2010" />
+            <g fill="#7A4824" opacity="0.7">
+              <circle cx="54" cy="-14" r="4" />
+              <circle cx="72" cy="-4" r="4.2" />
+              <circle cx="82" cy="14" r="4.2" />
+              <circle cx="64" cy="18" r="3.8" />
+            </g>
+          </g>
+
+          <!-- TAIL FEATHERS (Striped Cream/Taupe Fan) -->
+          <g class="owl-tail">
+            <path d="M-24,58 L-42,102 L0,96 L32,102 L22,58 Z" fill="#DDD2C0" />
+            <path d="M-32,76 L26,76 M-38,90 L28,90" stroke="#9B8A76" stroke-width="4" opacity="0.55" />
+          </g>
+
+          <!-- CAUGHT MOUSE IN TALONS (Visible when returning from hunt!) -->
+          <g class="owl-caught-mouse" id="owl-caught-mouse" transform="translate(8, 92)">
+            <!-- Dangling little mouse held gently by talons -->
+            <path d="M-2,10 C-14,18 -18,30 -10,36 C-4,40 4,34 0,28" fill="none" stroke="#8C6D58" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="4" cy="14" rx="14" ry="8.5" transform="rotate(24 4 14)" fill="#8B6B54" />
+            <circle cx="15" cy="12" r="4.8" fill="#765844" />
+            <circle cx="15.4" cy="12" r="2.7" fill="#D59D8A" />
+            <circle cx="17" cy="21" r="1.4" fill="#1F1714" />
+            <circle cx="21" cy="23" r="1.8" fill="#D98982" />
+          </g>
+
+          <!-- OWL BODY & FOLDED WINGS (Visible when perched) -->
+          <g class="owl-body">
+            <!-- Folded outer wings hugging the body when perched -->
+            <g class="owl-folded-wings">
+              <!-- Left folded wing -->
+              <path d="M-30,-8 C-56,12 -58,58 -36,88 C-22,74 -16,46 -16,12 Z" fill="url(#wing-mid-grad)" />
+              <path d="M-44,24 C-38,26 -30,24 -24,20 M-48,44 C-40,46 -32,44 -24,38 M-44,64 C-36,64 -28,60 -22,54" stroke="#E8DEC8" stroke-width="3.2" stroke-linecap="round" opacity="0.65" fill="none" />
+              <!-- Right folded wing -->
+              <path d="M30,-8 C56,12 58,58 36,88 C22,74 16,46 16,12 Z" fill="url(#wing-mid-grad)" />
+              <path d="M44,24 C38,26 30,24 24,20 M48,44 C40,46 32,44 24,38 M44,64 C36,64 28,60 22,54" stroke="#E8DEC8" stroke-width="3.2" stroke-linecap="round" opacity="0.65" fill="none" />
+            </g>
+
+            <!-- Fluffy Cream Chest with Teardrop Dark Tips (Signature Detail from Reference 1!) -->
+            <g class="owl-chest" id="owl-chest">
+              <ellipse cx="0" cy="34" rx="37" ry="44" fill="url(#owl-chest-grad)" />
+              <!-- Layered ruffled neck/chest plumage petals -->
+              <g class="chest-feathers">
+                <!-- Row 1 (outer collar) -->
+                <path d="M-34,12 Q-42,32 -26,40 Q-20,24 -24,8 Z" fill="#F8F1E3" stroke="#D9C7AE" stroke-width="0.9" />
+                <path d="M34,12 Q42,32 26,40 Q20,24 24,8 Z" fill="#F8F1E3" stroke="#D9C7AE" stroke-width="0.9" />
+                <path d="M-26,22 Q-30,46 -14,52 Q-8,34 -12,16 Z" fill="#FBF6EC" stroke="#D9C7AE" stroke-width="0.9" />
+                <path d="M26,22 Q30,46 14,52 Q8,34 12,16 Z" fill="#FBF6EC" stroke="#D9C7AE" stroke-width="0.9" />
+                <path d="M-14,24 Q-16,52 0,58 Q16,52 14,24 Z" fill="#FFFBF2" stroke="#D9C7AE" stroke-width="0.9" />
+                <!-- Row 2 (lower belly scallops) -->
+                <path d="M-24,44 Q-24,68 -8,72 Q-2,56 -6,42 Z" fill="#F5EBDC" stroke="#D9C7AE" stroke-width="0.8" />
+                <path d="M24,44 Q24,68 8,72 Q2,56 6,42 Z" fill="#F5EBDC" stroke="#D9C7AE" stroke-width="0.8" />
+                <path d="M-10,48 Q-8,76 0,78 Q8,76 10,48 Z" fill="#FAF2E4" stroke="#D9C7AE" stroke-width="0.8" />
+                <!-- Dark Espresso Teardrop Dots (Reference 1 chest texture) -->
+                <g fill="#422312">
+                  <ellipse cx="-29" cy="30" rx="2.3" ry="4.5" transform="rotate(18 -29 30)" />
+                  <ellipse cx="29" cy="30" rx="2.3" ry="4.5" transform="rotate(-18 29 30)" />
+                  <ellipse cx="-17" cy="40" rx="2.5" ry="5" transform="rotate(10 -17 40)" />
+                  <ellipse cx="17" cy="40" rx="2.5" ry="5" transform="rotate(-10 17 40)" />
+                  <ellipse cx="0" cy="45" rx="2.7" ry="5.5" />
+                  <ellipse cx="-13" cy="60" rx="2.2" ry="4.6" transform="rotate(6 -13 60)" />
+                  <ellipse cx="13" cy="60" rx="2.2" ry="4.6" transform="rotate(-6 13 60)" />
+                  <ellipse cx="0" cy="66" rx="2.4" ry="5" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Feathered Legs & Branch-Gripping Talons -->
+            <g class="owl-talons">
+              <!-- Left foot -->
+              <path d="M-20,68 C-22,78 -24,84 -18,90 C-12,90 -10,82 -10,70 Z" fill="#F2E7D6" />
+              <path d="M-23,88 C-24,94 -20,95 -19,90 M-18,89 C-18,95 -14,95 -14,89 M-13,88 C-12,94 -8,94 -9,88" fill="none" stroke="#3D261A" stroke-width="2.6" stroke-linecap="round" />
+              <!-- Right foot -->
+              <path d="M20,68 C22,78 24,84 18,90 C12,90 10,82 10,70 Z" fill="#F2E7D6" />
+              <path d="M23,88 C24,94 20,95 19,90 M18,89 C18,95 14,95 14,89 M13,88 C12,94 8,94 9,88" fill="none" stroke="#3D261A" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- ARTICULATED HEAD (Turns, Tilts, Blinks, Preens!) -->
+          <g class="owl-head" id="owl-head">
+            <!-- Ear Tufts (Short, soft natural owl feather tufts) -->
+            <g class="owl-ear-left">
+              <path d="M-19,-40 C-23,-48 -24,-54 -17,-55 C-12,-54 -9,-47 -9,-40 Z" fill="#5D351A" />
+              <path d="M-17,-42 C-19,-47 -19,-51 -16,-52 C-13,-50 -12,-46 -12,-41 Z" fill="#9E6234" />
+            </g>
+            <g class="owl-ear-right">
+              <path d="M19,-40 C23,-48 24,-54 17,-55 C12,-54 9,-47 9,-40 Z" fill="#5D351A" />
+              <path d="M17,-42 C19,-47 19,-51 16,-52 C13,-50 12,-46 12,-41 Z" fill="#9E6234" />
+            </g>
+
+            <!-- Crown & Speckled Forehead -->
+            <ellipse cx="0" cy="-22" rx="34" ry="30" fill="#7C4823" />
+            <path d="M-20,-46 Q0,-56 20,-46 L14,-22 L-14,-22 Z" fill="#D5A66E" />
+            <!-- Forehead speckles (Reference 1) -->
+            <g fill="#3E2010">
+              <circle cx="0" cy="-42" r="2.2" />
+              <circle cx="-8" cy="-38" r="2" />
+              <circle cx="8" cy="-38" r="2" />
+              <circle cx="-4" cy="-31" r="1.8" />
+              <circle cx="4" cy="-31" r="1.8" />
+              <circle cx="0" cy="-25" r="1.6" />
+            </g>
+
+            <!-- Heart-Shaped Facial Disc (Unifying Reference 1 & Owl Light Brand Shape!) -->
+            <g class="owl-face" id="owl-face">
+              <path d="M0,10 C-26,10 -34,-8 -32,-24 C-30,-38 -16,-42 -5,-32 C-2,-29 0,-25 0,-21 C0,-25 2,-29 5,-32 C16,-42 30,-38 32,-24 C34,-8 26,10 0,10 Z" fill="#FAF3E4" stroke="#422211" stroke-width="3.2" stroke-linejoin="round" />
+              <!-- Subtle inner facial disc warm ring -->
+              <path d="M0,5 C-21,5 -28,-9 -26,-22 C-24,-33 -13,-36 -4,-27 C-1,-24 0,-21 0,-18 C0,-21 1,-24 4,-27 C13,-36 24,-33 26,-22 C28,-9 21,5 0,5 Z" fill="none" stroke="#DFC49C" stroke-width="1.8" />
+
+              <!-- Eyes Group (With Pupils + Smooth Blinking Eyelids) -->
+              <g class="owl-eyes" id="owl-eyes">
+                <!-- Left Eye -->
+                <g transform="translate(-13.5, -15)">
+                  <circle cx="0" cy="0" r="8.2" fill="#3B1C0E" />
+                  <circle class="owl-iris" cx="0" cy="0" r="6.6" fill="#9E521C" />
+                  <circle class="owl-pupil" cx="0" cy="0" r="4.2" fill="#170C07" />
+                  <circle cx="-2.1" cy="-2.2" r="1.8" fill="#FFFDF5" />
+                  <circle cx="2" cy="1.8" r="0.8" fill="#FFF4D0" opacity="0.7" />
+                  <!-- Animated Eyelid -->
+                  <path class="owl-eyelid" d="M-9,-9 L9,-9 L9,9 L-9,9 Z" fill="#E8D3B4" />
+                </g>
+                <!-- Right Eye -->
+                <g transform="translate(13.5, -15)">
+                  <circle cx="0" cy="0" r="8.2" fill="#3B1C0E" />
+                  <circle class="owl-iris" cx="0" cy="0" r="6.6" fill="#9E521C" />
+                  <circle class="owl-pupil" cx="0" cy="0" r="4.2" fill="#170C07" />
+                  <circle cx="-2.1" cy="-2.2" r="1.8" fill="#FFFDF5" />
+                  <circle cx="2" cy="1.8" r="0.8" fill="#FFF4D0" opacity="0.7" />
+                  <!-- Animated Eyelid -->
+                  <path class="owl-eyelid" d="M-9,-9 L9,-9 L9,9 L-9,9 Z" fill="#E8D3B4" />
+                </g>
+              </g>
+
+              <!-- Beak -->
+              <path class="owl-beak" d="M0,-9 L4.5,-1 L0,6.5 L-4.5,-1 Z" fill="#5A331C" />
+              <path d="M0,-8 L2.2,-1 L0,4.5 Z" fill="#8C5835" opacity="0.7" />
+
+              <!-- Cute Dotted Chin Rim (Reference 1 detail) -->
+              <g fill="#422211" opacity="0.85">
+                <circle cx="-11" cy="12" r="1.6" />
+                <circle cx="-5.5" cy="13.5" r="1.7" />
+                <circle cx="0" cy="14" r="1.8" />
+                <circle cx="5.5" cy="13.5" r="1.7" />
+                <circle cx="11" cy="12" r="1.6" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         CONTENT SECTIONS
+         ========================================================= -->
+    <main class="content-main">
+
+      <!-- SECTION 1: HERO -->
+      <section class="section hero-section" id="hero" data-section="hero">
+        <div class="hero-card reveal">
+          <div class="hero-eyebrow">
+            <span class="dot-glow"></span>
+            <span>HANDCRAFTED FOREST CANDLE · 台灣原創手作</span>
+          </div>
+          <h1 class="hero-title">
+            把森林裡的微光，<br />
+            <span class="title-accent">靜靜停落在你的日常</span>
+          </h1>
+          <p class="hero-desc">
+            Owl Light 以夜林草鴞的心形臉龐為靈感，將手工霧面礦物燭杯與天然大豆香氛蠟融為一體。
+            無論晨光灑落窗台，或深夜書桌獨處，總有一盞溫潤如羽的光陪伴身旁。
+          </p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary">探索森光作品</a>
+            <a href="#origin" class="btn btn-ghost">閱讀創作緣起</a>
+          </div>
+
+          <div class="hero-scene-hint">
+            <span class="scene-badge" id="scene-badge-text">☀ 目前為日間森林場景 · 陽光穿過樹冠</span>
+          </div>
+        </div>
+
+        <!-- Scroll Cue -->
+        <a href="#origin" class="scroll-cue" aria-label="向下滾動探索森林">
+          <span class="scroll-cue-text">向下捲動，跟隨貓頭鷹飛落林間樹梢</span>
+          <span class="scroll-cue-line"></span>
+        </a>
+      </section>
+
+      <!-- SECTION 2: 創作緣起 (ORIGIN STORY) -->
+      <section class="section origin-section" id="origin" data-section="origin">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 / ORIGIN STORY</span>
+          <h2 class="section-title">創作緣起・一段始於夜林的凝望</h2>
+          <p class="section-lead">
+            在城市與山林交界的某個霧夜，我們聽見遠方低沉柔和的鳴聲——那是林間的守護者，安靜、溫厚，卻在黑暗裡擁有最清澈的目光。
+          </p>
+        </div>
+
+        <div class="origin-grid">
+          <div class="origin-visual reveal">
+            <div class="botanical-frame">
+              <img src="assets/product-white-hoya.jpg" alt="Owl Light 晨霧白貓頭鷹蠟燭與心葉球蘭植栽" loading="lazy" />
+              <div class="candle-flame-overlay" id="hero-candle-flame" aria-hidden="true">
+                <span class="flame-core"></span>
+                <span class="flame-halo"></span>
+              </div>
+              <button type="button" class="light-wick-btn" id="light-wick-btn" aria-pressed="false">
+                <span class="wick-dot"></span>
+                <span class="wick-label">試著點亮燭光</span>
+              </button>
+            </div>
+            <p class="frame-caption">經典霧面原色燭杯靜置於綠意植栽與手作陶盆之間，如同棲息枝頭的小貓頭鷹。</p>
+          </div>
+
+          <div class="origin-chapters">
+            <article class="chapter-card reveal">
+              <div class="chapter-num">I</div>
+              <div class="chapter-body">
+                <h3>草鴞的心形輪廓</h3>
+                <p>
+                  摒棄繁複寫實的雕飾，我們將貓頭鷹最具辨識度的「心形臉盤」與「收攏羽翼」提煉成柔和圓潤的曲線。
+                  微微隆起的雙眼不帶距離感，讓光影在霧面弧度上自然流動，成為空間裡最安靜的陪伴。
+                </p>
+              </div>
+            </article>
+
+            <article class="chapter-card reveal">
+              <div class="chapter-num">II</div>
+              <div class="chapter-body">
+                <h3>手感礦物霧面質地</h3>
+                <p>
+                  每只燭杯皆經過手工翻模、細緻水磨與封孔處理，觸感溫潤如林間被晨霧浸潤的卵石。
+                  當燭芯燃起，微光自頂端耳羽弧線透出，彷彿森林深處一盞不急不徐的營火。
+                </p>
+              </div>
+            </article>
+
+            <article class="chapter-card reveal">
+              <div class="chapter-num">III</div>
+              <div class="chapter-body">
+                <h3>燃盡後，器皿繼續呼吸</h3>
+                <p>
+                  我們希望 Owl Light 不只是消耗品。當天然大豆蠟燃燒完畢，只需溫水拭淨，
+                  它就能化身書桌筆筒、多肉小花器、苔球底座，或放入茶蠟再次發光，讓森林的氣息長駐生活。
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: 產品介紹 — 單一經典原色 × 六款森光香調 -->
+      <section class="section products-section" id="products" data-section="products">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 / SIX FOREST SCENTS</span>
+          <h2 class="section-title">六款林間氣息・挑選你的專屬味道</h2>
+          <p class="section-lead">
+            Owl Light 採單一經典手工霧面原色燭杯，隨日光與暖燈呈現細膩溫潤的質地；
+            內裡注入六款原創森林複方香調，點擊右下方氣味標籤即時切換探索前中後調。
+          </p>
+        </div>
+
+        <!-- Featured Single-Vessel × 6-Scent Unified Product Card -->
+        <div class="scent-spotlight reveal" id="scent-spotlight">
+          <div class="spotlight-main">
+            <div class="spotlight-media">
+              <div class="spotlight-img-wrap">
+                <img id="spotlight-img" src="assets/product-white-pots.jpg" alt="Owl Light 經典手工霧面原色貓頭鷹香氛蠟燭" loading="lazy" />
+                <span class="product-tag tag-day" id="spotlight-tag">晨間清新 · 01</span>
+              </div>
+              <div class="vessel-thumbs" role="group" aria-label="切換燭杯光影實拍圖">
+                <button type="button" class="vessel-thumb is-active" data-img="assets/product-white-pots.jpg" aria-label="日光植栽實拍">
+                  <img src="assets/product-white-pots.jpg" alt="日光下霧面原色燭杯" />
+                  <span>日光窗邊</span>
+                </button>
+                <button type="button" class="vessel-thumb" data-img="assets/product-blue-globe.jpg" aria-label="書桌暖燈實拍">
+                  <img src="assets/product-blue-globe.jpg" alt="室內光影下霧面原色燭杯" />
+                  <span>書桌光影</span>
+                </button>
+                <button type="button" class="vessel-thumb" data-img="assets/product-white-hoya.jpg" aria-label="苔球角落實拍">
+                  <img src="assets/product-white-hoya.jpg" alt="苔球旁的霧面原色燭杯" />
+                  <span>植栽角落</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="spotlight-info">
+              <div class="spotlight-top">
+                <div>
+                  <span class="spotlight-no" id="spotlight-no">NO. 01 / FOREST COLLECTION</span>
+                  <h3 id="spotlight-title">霧曉苔徑 <span class="en-name" id="spotlight-en">Misty Moss Trail</span></h3>
+                  <p class="product-subtitle" id="spotlight-sub">雨後苔蘚・冷杉嫩葉・岩蘭草</p>
+                </div>
+                <span class="product-price">NT$ 1,280</span>
+              </div>
+
+              <p class="product-desc" id="spotlight-desc">
+                彷彿剛下過微雨的清晨步入山林小徑，冷杉針葉與潮潤苔蘚在空氣裡緩緩散開，帶來潔淨透徹的森林呼吸感，適合早晨甦醒與專注工作時點燃。
+              </p>
+
+              <div class="scent-notes">
+                <div class="note-item">
+                  <span class="note-tier">前調</span>
+                  <span class="note-val" id="spotlight-top-note">冷杉嫩葉、露水青草、青檸皮</span>
+                </div>
+                <div class="note-item">
+                  <span class="note-tier">中調</span>
+                  <span class="note-val" id="spotlight-mid-note">雨後苔蘚、山羊齒蕨、潮濕石木</span>
+                </div>
+                <div class="note-item">
+                  <span class="note-tier">後調</span>
+                  <span class="note-val" id="spotlight-base-note">岩蘭草、白雪松、清淨白麝香</span>
+                </div>
+              </div>
+
+              <div class="spotlight-meta">
+                <span class="meta-chip" id="spotlight-scene">推薦時刻：晨間閱讀・午後書房</span>
+                <span class="meta-chip">180g 天然大豆蠟</span>
+              </div>
+
+              <div class="scents-pill-group" id="scents-grid" role="radiogroup" aria-label="選擇六款森林香調">
+                <button type="button" class="scent-card scent-pill is-active" data-scent-id="moss" role="radio" aria-checked="true">
+                  <span class="scent-dot" style="--dot-color: #5C8E62;"></span>
+                  <span class="pill-name">霧曉苔徑</span>
+                </button>
+                <button type="button" class="scent-card scent-pill" data-scent-id="tea" role="radio" aria-checked="false">
+                  <span class="scent-dot" style="--dot-color: #9BB68A;"></span>
+                  <span class="pill-name">雲杉白茶</span>
+                </button>
+                <button type="button" class="scent-card scent-pill" data-scent-id="hinoki" role="radio" aria-checked="false">
+                  <span class="scent-dot" style="--dot-color: #7D5A3B;"></span>
+                  <span class="pill-name">檜林深處</span>
+                </button>
+                <button type="button" class="scent-card scent-pill" data-scent-id="mimosa" role="radio" aria-checked="false">
+                  <span class="scent-dot" style="--dot-color: #E6AE35;"></span>
+                  <span class="pill-name">金合歡暖陽</span>
+                </button>
+                <button type="button" class="scent-card scent-pill" data-scent-id="ember" role="radio" aria-checked="false">
+                  <span class="scent-dot" style="--dot-color: #B85B33;"></span>
+                  <span class="pill-name">暮色營火</span>
+                </button>
+                <button type="button" class="scent-card scent-pill" data-scent-id="moon" role="radio" aria-checked="false">
+                  <span class="scent-dot" style="--dot-color: #5E7D8C;"></span>
+                  <span class="pill-name">月夜棲羽</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Integrated Bottom Bar: Vessel Note (Left) + Checkout CTA (Right) -->
+          <div class="spotlight-footer-bar">
+            <p class="vessel-color-note">✦ 單一經典霧面原色器皿，依環境自然光與暖燈展現柔白至淺灰的溫潤層次</p>
+            <div class="spotlight-cta">
+              <button type="button" class="btn btn-primary reserve-trigger" id="spotlight-checkout-btn" data-scent="霧曉苔徑 Misty Moss Trail">
+                選擇「霧曉苔徑」前往結帳
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Craft Pillars -->
+        <div class="pillars-grid reveal">
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M18 5c4 5 6 9 6 13a6 6 0 1 1-12 0c0-4 2-8 6-13Z" />
+                <path d="M18 24v7M13 31h10" />
+              </svg>
+            </div>
+            <h4>天然大豆蠟 × 純棉芯</h4>
+            <p>低熔點潔淨燃燒，無石蠟黑煙，溫和釋放六款森林植物複方精油層次。</p>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M18 30C9 30 5 22 5 14c0-5 4-8 8.5-7.5 2.5.3 3.7 1.8 4.5 3.5.8-1.7 2-3.2 4.5-3.5C27 6 31 9 31 14c0 8-4 16-13 16Z" />
+                <circle cx="13" cy="15.5" r="1.4" fill="currentColor" />
+                <circle cx="23" cy="15.5" r="1.4" fill="currentColor" />
+              </svg>
+            </div>
+            <h4>單一原色手工燭杯</h4>
+            <p>台灣工作室小量翻模與手工水磨，保留微氣孔與溫潤霧面光影質感。</p>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M18 30V15" />
+                <path d="M18 19c-7 0-11-5-11-11 6 0 11 4 11 11Z" />
+                <path d="M18 15c7 0 11-5 11-11-6 0-11 4-11 11Z" />
+                <path d="M11 30h14" />
+              </svg>
+            </div>
+            <h4>永續二次生活器皿</h4>
+            <p>燭蠟燃盡後可輕鬆清洗，成為小品觀葉植栽花器或案頭小物收納杯。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: 林間日常美學 (LIFESTYLE GALLERY) -->
+      <section class="section gallery-section" id="gallery" data-section="gallery">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 / LIVING WITH OWL LIGHT</span>
+          <h2 class="section-title">林間日常・棲息在生活的每個角落</h2>
+          <p class="section-lead">
+            從陽光斑駁的陽台花架，到收藏著老遊戲機、棒球與地球儀的深夜工作桌，Owl Light 總能找到最剛好的落腳處。
+          </p>
+        </div>
+
+        <div class="gallery-bento">
+          <figure class="gallery-tile tile-wide reveal" data-lightbox="assets/product-desk-wide.jpg" data-caption="深夜工作桌角落 — 暖黃燈影下的霧面原色燭杯，與老物收藏安靜相伴">
+            <img src="assets/product-desk-wide.jpg" alt="貓頭鷹蠟燭擺放在充滿故事的復古書桌" loading="lazy" />
+            <figcaption>
+              <span class="cap-tag">NIGHT DESK</span>
+              <strong>深夜靈感書桌</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal" data-lightbox="assets/product-white-shelf.jpg" data-caption="鏽鐵陽台花架上，日光灑落的霧面燭杯與垂墜果實、綠葉共存">
+            <img src="assets/product-white-shelf.jpg" alt="貓頭鷹蠟燭停駐在陽台植栽鐵架上" loading="lazy" />
+            <figcaption>
+              <span class="cap-tag">BOTANICAL SHELF</span>
+              <strong>綠意窗台角落</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal" data-lightbox="assets/product-blue-globe.jpg" data-caption="地球儀與舊棒球旁的 Owl Light，在昏黃檯燈下呈現溫潤灰霧光感">
+            <img src="assets/product-blue-globe.jpg" alt="貓頭鷹蠟燭與地球儀、復古棒球" loading="lazy" />
+            <figcaption>
+              <span class="cap-tag">STUDIO CORNER</span>
+              <strong>旅人收藏案頭</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal" data-lightbox="assets/product-white-hoya.jpg" data-caption="心葉球蘭、手作苔球與漂流木，延續森林裡的自然質地">
+            <img src="assets/product-white-hoya.jpg" alt="貓頭鷹蠟燭與心葉球蘭及手作苔球" loading="lazy" />
+            <figcaption>
+              <span class="cap-tag">MOSS &amp; CLAY</span>
+              <strong>苔球與手作陶語</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal" data-lightbox="assets/product-white-pots.jpg" data-caption="不同釉色陶藝與綠葉之間，單一霧面原色展現純粹雕塑感">
+            <img src="assets/product-white-pots.jpg" alt="貓頭鷹蠟燭置於各式手作陶器與綠植之間" loading="lazy" />
+            <figcaption>
+              <span class="cap-tag">CRAFT HARMONY</span>
+              <strong>器皿與植物共鳴</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECTION 5: 規格、保養與預約收藏 (SPECS & CTA) -->
+      <section class="section specs-section" id="specs" data-section="specs">
+        <div class="specs-layout">
+          <div class="specs-card reveal">
+            <span class="section-kicker">04 / SPECIFICATIONS</span>
+            <h2 class="section-title-sm">作品規格與養護指南</h2>
+            <dl class="spec-list">
+              <div>
+                <dt>器皿尺寸</dt>
+                <dd>寬約 9.2 cm × 高約 9.5 cm（手工製作略有 ±0.3cm 差異）</dd>
+              </div>
+              <div>
+                <dt>香氛蠟容量</dt>
+                <dd>約 180g 天然大豆蠟（總燃燒時數約 35–40 小時）</dd>
+              </div>
+              <div>
+                <dt>器皿材質</dt>
+                <dd>高密度礦物複合石膏 / 霧面防水保護塗層</dd>
+              </div>
+              <div>
+                <dt>設計與產地</dt>
+                <dd>Owl Light 原創設計・台灣手工製作</dd>
+              </div>
+            </dl>
+
+            <div class="care-steps">
+              <h4>點燃與續命小叮嚀</h4>
+              <ul>
+                <li><strong>初燃完整蠟池：</strong>初次點燃建議維持 1.5–2 小時，讓蠟面均勻融化，避免產生記憶圈。</li>
+                <li><strong>修剪燭芯：</strong>每次點燃前將純棉燭芯修剪至 0.5 cm，火光更穩定不冒煙。</li>
+                <li><strong>變身花器：</strong>燃盡後倒入 60°C 溫熱水軟化殘蠟並拭淨，即可種植空氣鳳梨或小型多肉。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cta-card reveal">
+            <div class="cta-logo-wrap">
+              <img src="assets/logo.jpg" alt="Owl Light 品牌標誌" class="cta-logo-img" />
+            </div>
+            <h3>邀請一隻森林微光回家</h3>
+            <p>
+              每批 Owl Light 皆採單一經典霧面原色手工澆注打磨，提供六款森林香調任您挑選，並由工作室替您將部分收益化作守護山林的心意。
+            </p>
+            <div class="cta-actions">
+              <button type="button" class="btn btn-primary reserve-trigger" data-scent="霧曉苔徑 Misty Moss Trail">挑選味道並前往結帳</button>
+              <button type="button" class="btn btn-ghost" id="switch-mode-cta">切換夜林模式感受燭光</button>
+            </div>
+            <p class="cta-note">✦ 每筆結帳將由 Owl Light 提撥 5% 收益，捐助您指定的台灣自然保育團體</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong>OWL LIGHT</strong>
+          <span>在喧囂世界裡，留一棵樹給靜靜發光的靈魂。</span>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 Owl Light Studio · Handcrafted in Taiwan</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div class="modal-overlay" id="lightbox-modal" aria-hidden="true" role="dialog" aria-label="作品照片檢視">
+    <div class="lightbox-content">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="關閉照片">✕</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Checkout & Conservation Donation Modal -->
+  <div class="modal-overlay" id="reserve-modal" aria-hidden="true" role="dialog" aria-label="結帳與森林公益捐款">
+    <div class="reserve-dialog">
+      <button type="button" class="modal-close" id="reserve-close" aria-label="關閉視窗">✕</button>
+      <span class="section-kicker">CHECKOUT · FOREST GIVING</span>
+      <h3>結帳收藏 Owl Light 森光燭杯</h3>
+      <p class="reserve-intro">每筆結帳皆由 Owl Light 提撥 <strong>5% 收益</strong> 支持台灣山林與野鳥保育，邀請您親自指定本次的捐款單位。</p>
+      <form id="reserve-form" class="reserve-form">
+        <div class="form-row-2">
+          <label>
+            <span>選擇森光味道（單一經典霧面原色）</span>
+            <select id="reserve-edition" name="scent">
+              <option value="霧曉苔徑 Misty Moss Trail" data-price="1280">01 霧曉苔徑 Misty Moss Trail（NT$1,280）</option>
+              <option value="雲杉白茶 Spruce &amp; White Tea" data-price="1280">02 雲杉白茶 Spruce &amp; White Tea（NT$1,280）</option>
+              <option value="檜林深處 Deep Hinoki Woods" data-price="1280">03 檜林深處 Deep Hinoki Woods（NT$1,280）</option>
+              <option value="金合歡暖陽 Sunlit Mimosa" data-price="1280">04 金合歡暖陽 Sunlit Mimosa（NT$1,280）</option>
+              <option value="暮色營火 Dusk Ember" data-price="1280">05 暮色營火 Dusk Ember（NT$1,280）</option>
+              <option value="月夜棲羽 Moonlit Plume" data-price="1280">06 月夜棲羽 Moonlit Plume（NT$1,280）</option>
+            </select>
+          </label>
+          <label>
+            <span>數量</span>
+            <select id="reserve-qty" name="qty">
+              <option value="1">1 顆</option>
+              <option value="2">2 顆</option>
+              <option value="3">3 顆</option>
+              <option value="4">4 顆</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="charity-fieldset">
+          <legend>選擇公益捐款單位（Owl Light 提撥 5% 收益捐贈）</legend>
+          <div class="charity-options">
+            <label class="charity-option">
+              <input type="radio" name="charity" value="台灣猛禽研究會" checked />
+              <span class="charity-card">
+                <span class="charity-head">
+                  <strong>台灣猛禽研究會</strong>
+                  <span class="charity-tag">貓頭鷹與猛禽守護</span>
+                </span>
+                <span class="charity-desc">投入台灣草鴞、貓頭鷹與各式日夜行性猛禽之棲地研究、救傷與生態保育。</span>
+              </span>
+            </label>
+
+            <label class="charity-option">
+              <input type="radio" name="charity" value="荒野保護協會" />
+              <span class="charity-card">
+                <span class="charity-head">
+                  <strong>荒野保護協會</strong>
+                  <span class="charity-tag">森林與棲地圈護</span>
+                </span>
+                <span class="charity-desc">透過棲地守護與自然教育，為台灣山林、溪流與濕地留住原始生機。</span>
+              </span>
+            </label>
+
+            <label class="charity-option">
+              <input type="radio" name="charity" value="中華民國野鳥學會" />
+              <span class="charity-card">
+                <span class="charity-head">
+                  <strong>中華民國野鳥學會</strong>
+                  <span class="charity-tag">野鳥棲地與友善環境</span>
+                </span>
+                <span class="charity-desc">串聯全台鳥會推動野鳥生態監測、重要棲地保育與鳥類友善生活推廣。</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-row-2">
+          <label>
+            <span>您的稱呼</span>
+            <input type="text" id="reserve-name" required placeholder="例如：林小姐 / 森友" />
+          </label>
+          <label>
+            <span>聯絡信箱或手機</span>
+            <input type="text" id="reserve-contact" required placeholder="name@example.com" />
+          </label>
+        </div>
+
+        <div class="checkout-summary" id="checkout-summary">
+          <div class="summary-line">
+            <span>應付總計</span>
+            <strong id="summary-total">NT$ 1,280</strong>
+          </div>
+          <div class="summary-donation">
+            <span>✦ 本筆訂單將由品牌提撥 <strong id="summary-donate-amt">NT$ 64</strong> 捐贈予 <strong id="summary-charity">台灣猛禽研究會</strong></span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">確認結帳並送出森林心意</button>
+      </form>
+      <div class="reserve-success" id="reserve-success" hidden>
+        <div class="success-icon">✦</div>
+        <h4>感謝您的收藏與溫柔守護！</h4>
+        <p class="thanks-lead" id="reserve-success-msg"></p>
+        <blockquote class="thanks-quote" id="reserve-thanks-quote"></blockquote>
+        <p class="thanks-sign">— Owl Light 森林微光工作室 誠摯致謝</p>
+        <button type="button" class="btn btn-primary btn-sm" id="reserve-done-btn">回到森林頁面</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
