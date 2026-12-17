@@ -295,6 +295,8 @@ document.addEventListener("DOMContentLoaded", () => {
       sub: "雨後苔蘚・冷杉嫩葉・岩蘭草",
       mood: "晨間清新 · 01",
       tagClass: "tag-day",
+      dotColor: "#5C8E62",
+      price: 1280,
       desc: "彷彿剛下過微雨的清晨步入山林小徑，冷杉針葉與潮潤苔蘚在空氣裡緩緩散開，帶來潔淨透徹的森林呼吸感，適合早晨甦醒與專注工作時點燃。",
       top: "冷杉嫩葉、露水青草、青檸皮",
       mid: "雨後苔蘚、山羊齒蕨、潮濕石木",
@@ -309,6 +311,8 @@ document.addEventListener("DOMContentLoaded", () => {
       sub: "高山白茶・無花果葉・白檀木",
       mood: "輕柔茶木 · 02",
       tagClass: "tag-day",
+      dotColor: "#9BB68A",
+      price: 1280,
       desc: "清透的高山白茶與青翠無花果葉交織出微甜草木氣息，尾韻緩緩轉為柔暖白檀木，像陽光斜照在窗台植栽上的安穩午後。",
       top: "高山白茶芽、無花果葉、佛手柑",
       mid: "銀針茶韻、山谷鈴蘭、鼠尾草",
@@ -323,6 +327,8 @@ document.addEventListener("DOMContentLoaded", () => {
       sub: "台灣扁柏・紅檜木屑・老山檀香",
       mood: "沉靜純木 · 03",
       tagClass: "tag-night",
+      dotColor: "#7D5A3B",
+      price: 1280,
       desc: "以台灣高山檜木林為靈感，純粹厚實的扁柏與紅檜木屑氣息沉靜安定，點燃瞬間彷彿置身雲霧繚繞的千年神木步道，讓思緒自然沉澱。",
       top: "青檸皮、台灣肖楠葉、冷杉針",
       mid: "台灣扁柏、紅檜木屑、松脂",
@@ -337,6 +343,8 @@ document.addEventListener("DOMContentLoaded", () => {
       sub: "金合歡花・洋甘菊・溫潤雪松",
       mood: "暖陽花木 · 04",
       tagClass: "tag-day",
+      dotColor: "#E6AE35",
+      price: 1280,
       desc: "捕捉林間樹梢盛開的金黃合歡花球香氣，微甜蓬鬆的花粉揉合洋甘菊與柔和雪松木質，如春日林隙微風般輕盈療癒。",
       top: "苦橙葉、甜橙皮、晨光梨香",
       mid: "金合歡花、洋甘菊、野生花蜜",
@@ -351,6 +359,8 @@ document.addEventListener("DOMContentLoaded", () => {
       sub: "癒創木・烘烤栗木・暖意琥珀",
       mood: "深夜暖木 · 05",
       tagClass: "tag-night",
+      dotColor: "#B85B33",
+      price: 1280,
       desc: "日落後山谷營地裡微弱跳動的木柴火光，煙燻癒創木與烘烤栗木揉合暖意琥珀，微醺而富有層次，最契合深夜書桌與獨處靈感時光。",
       top: "黑胡椒粒、杜松子、煙燻佛手柑",
       mid: "癒創木、烘烤栗木、乾燥松果",
@@ -365,6 +375,8 @@ document.addEventListener("DOMContentLoaded", () => {
       sub: "真正薰衣草・絲柏・印度檀木",
       mood: "舒眠夜林 · 06",
       tagClass: "tag-night",
+      dotColor: "#5E7D8C",
+      price: 1280,
       desc: "獻給夜林守護者的柔和安眠香調。純淨薰衣草與洋甘菊輕拂過微涼絲柏，收尾於溫厚印度檀木與沒藥樹脂，陪你安穩滑入深沉夢鄉。",
       top: "真正薰衣草、洋甘菊花蕾、微涼尤加利",
       mid: "地中海絲柏、花梨木、鼠尾草",
@@ -384,9 +396,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const spotlightMidNote = document.getElementById("spotlight-mid-note");
   const spotlightBaseNote = document.getElementById("spotlight-base-note");
   const spotlightScene = document.getElementById("spotlight-scene");
-  const spotlightCheckoutBtn = document.getElementById("spotlight-checkout-btn");
+  const spotlightQtyDec = document.getElementById("spotlight-qty-dec");
+  const spotlightQtyVal = document.getElementById("spotlight-qty-val");
+  const spotlightQtyInc = document.getElementById("spotlight-qty-inc");
+  const spotlightAddCartBtn = document.getElementById("spotlight-add-cart-btn");
+  const spotlightAddCartLabel = document.getElementById("spotlight-add-cart-label");
   const vesselThumbs = document.querySelectorAll(".vessel-thumb");
   const scentCards = document.querySelectorAll(".scent-card");
+
+  let activeScentId = "moss";
+  let spotlightQty = 1;
 
   const setActiveVesselThumb = (imgSrc) => {
     if (spotlightImg && imgSrc) spotlightImg.src = imgSrc;
@@ -399,9 +418,18 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => setActiveVesselThumb(btn.dataset.img));
   });
 
+  const updateSpotlightQty = (nextQty) => {
+    spotlightQty = Math.max(1, Math.min(10, nextQty));
+    if (spotlightQtyVal) spotlightQtyVal.textContent = String(spotlightQty);
+  };
+
+  spotlightQtyDec?.addEventListener("click", () => updateSpotlightQty(spotlightQty - 1));
+  spotlightQtyInc?.addEventListener("click", () => updateSpotlightQty(spotlightQty + 1));
+
   const selectScent = (scentId) => {
     const item = SCENTS_CATALOG[scentId];
     if (!item) return;
+    activeScentId = scentId;
 
     scentCards.forEach((card) => {
       const active = card.dataset.scentId === scentId;
@@ -423,10 +451,9 @@ document.addEventListener("DOMContentLoaded", () => {
       spotlightTag.textContent = item.mood;
       spotlightTag.className = `product-tag ${item.tagClass}`;
     }
-    const fullLabel = `${item.name} ${item.en}`;
-    if (spotlightCheckoutBtn) {
-      spotlightCheckoutBtn.textContent = `選擇「${item.name}」前往結帳`;
-      spotlightCheckoutBtn.dataset.scent = fullLabel;
+    if (spotlightAddCartBtn) spotlightAddCartBtn.dataset.scentId = scentId;
+    if (spotlightAddCartLabel) {
+      spotlightAddCartLabel.textContent = "加入購物車";
     }
     setActiveVesselThumb(item.img);
   };
@@ -435,13 +462,263 @@ document.addEventListener("DOMContentLoaded", () => {
     card.addEventListener("click", () => selectScent(card.dataset.scentId));
   });
 
-  // 10. Checkout & Conservation Donation Modal
+  // 10. Shopping Cart State, Slide-Over Drawer & Toast Feedback
+  const CART_STORAGE_KEY = "owl-light-cart-v1";
+  const cartToggle = document.getElementById("cart-toggle");
+  const cartBadge = document.getElementById("cart-badge");
+  const cartBackdrop = document.getElementById("cart-backdrop");
+  const cartDrawer = document.getElementById("cart-drawer");
+  const cartClose = document.getElementById("cart-close");
+  const cartHeaderCount = document.getElementById("cart-header-count");
+  const cartPerkBar = document.getElementById("cart-perk-bar");
+  const cartPerkFill = document.getElementById("cart-perk-fill");
+  const cartEmpty = document.getElementById("cart-empty");
+  const cartItemsList = document.getElementById("cart-items-list");
+  const cartFooter = document.getElementById("cart-footer");
+  const cartSubtotal = document.getElementById("cart-subtotal");
+  const cartDonationPreview = document.getElementById("cart-donation-preview");
+  const cartClearBtn = document.getElementById("cart-clear-btn");
+  const cartCheckoutBtn = document.getElementById("cart-checkout-btn");
+  const cartBrowseLink = document.getElementById("cart-browse-link");
+  const ctaOpenCart = document.getElementById("cta-open-cart");
+  const cartToast = document.getElementById("cart-toast");
+  const cartToastMsg = document.getElementById("cart-toast-msg");
+  const cartToastOpen = document.getElementById("cart-toast-open");
+
+  let toastTimer = null;
+
+  const loadCart = () => {
+    try {
+      const raw = localStorage.getItem(CART_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(
+        (entry) => entry && SCENTS_CATALOG[entry.scentId] && Number(entry.qty) > 0
+      );
+    } catch {
+      return [];
+    }
+  };
+
+  let cart = loadCart();
+
+  const saveCart = () => {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      // Ignore storage quota / private mode errors
+    }
+  };
+
+  const getCartTotals = () => {
+    let totalQty = 0;
+    let totalPrice = 0;
+    for (const entry of cart) {
+      const product = SCENTS_CATALOG[entry.scentId];
+      if (!product) continue;
+      totalQty += entry.qty;
+      totalPrice += product.price * entry.qty;
+    }
+    return {
+      totalQty,
+      totalPrice,
+      donation: Math.round(totalPrice * 0.05),
+    };
+  };
+
+  const bumpCartBadge = () => {
+    if (!cartBadge) return;
+    cartBadge.classList.remove("is-bump");
+    void cartBadge.offsetWidth;
+    cartBadge.classList.add("is-bump");
+  };
+
+  const showToast = (msg) => {
+    if (!cartToast || !cartToastMsg) return;
+    cartToastMsg.textContent = msg;
+    cartToast.classList.add("is-visible");
+    cartToast.setAttribute("aria-hidden", "false");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      cartToast.classList.remove("is-visible");
+      cartToast.setAttribute("aria-hidden", "true");
+    }, 3200);
+  };
+
+  const renderCart = () => {
+    const { totalQty, totalPrice, donation } = getCartTotals();
+
+    if (cartBadge) {
+      cartBadge.textContent = String(totalQty);
+      cartBadge.hidden = totalQty === 0;
+    }
+    if (cartHeaderCount) {
+      cartHeaderCount.textContent = totalQty > 0 ? `(${totalQty})` : "";
+    }
+    if (cartClearBtn) {
+      cartClearBtn.hidden = totalQty === 0;
+    }
+    if (cartPerkFill) {
+      cartPerkFill.style.width = `${Math.min(100, (totalQty / 2) * 100)}%`;
+    }
+    if (cartPerkBar) {
+      if (totalQty >= 2) {
+        cartPerkBar.textContent = "✦ 已解鎖免運與手作森林插畫明信片";
+        cartPerkBar.classList.add("is-unlocked");
+      } else if (totalQty === 1) {
+        cartPerkBar.textContent = "再挑 1 顆即可享免運與手作森林明信片";
+        cartPerkBar.classList.remove("is-unlocked");
+      } else {
+        cartPerkBar.textContent = "滿 2 顆享免運與手作森林插畫明信片";
+        cartPerkBar.classList.remove("is-unlocked");
+      }
+    }
+
+    const isEmpty = cart.length === 0;
+    if (cartEmpty) cartEmpty.hidden = !isEmpty;
+    if (cartItemsList) cartItemsList.hidden = isEmpty;
+    if (cartFooter) cartFooter.hidden = isEmpty;
+
+    if (cartItemsList) {
+      cartItemsList.innerHTML = cart
+        .map((entry) => {
+          const item = SCENTS_CATALOG[entry.scentId];
+          const lineTotal = item.price * entry.qty;
+          return `
+            <li class="cart-item" data-scent-id="${entry.scentId}">
+              <img class="cart-item-img" src="${item.img}" alt="${item.name}" />
+              <div class="cart-item-info">
+                <div class="cart-item-top">
+                  <div>
+                    <div class="cart-item-name">
+                      <span class="scent-dot" style="--dot-color: ${item.dotColor};"></span>
+                      <span>${item.name}</span>
+                    </div>
+                    <div class="cart-item-en">${item.en} · 單一霧面原色</div>
+                  </div>
+                  <button type="button" class="cart-item-remove" data-action="remove" data-scent-id="${entry.scentId}" aria-label="移除 ${item.name}">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="cart-item-bottom">
+                  <div class="cart-mini-stepper">
+                    <button type="button" class="cart-mini-btn" data-action="dec" data-scent-id="${entry.scentId}" aria-label="減少 ${item.name} 數量">−</button>
+                    <span class="cart-mini-qty">${entry.qty}</span>
+                    <button type="button" class="cart-mini-btn" data-action="inc" data-scent-id="${entry.scentId}" aria-label="增加 ${item.name} 數量">+</button>
+                  </div>
+                  <span class="cart-item-subtotal">NT$ ${lineTotal.toLocaleString()}</span>
+                </div>
+              </div>
+            </li>
+          `;
+        })
+        .join("");
+    }
+
+    if (cartSubtotal) cartSubtotal.textContent = `NT$ ${totalPrice.toLocaleString()}`;
+    if (cartDonationPreview) cartDonationPreview.textContent = `NT$ ${donation.toLocaleString()}`;
+  };
+
+  const addToCart = (scentId, qty = 1, { silentToast = false } = {}) => {
+    const item = SCENTS_CATALOG[scentId];
+    if (!item) return;
+    const existing = cart.find((e) => e.scentId === scentId);
+    if (existing) {
+      existing.qty = Math.min(20, existing.qty + qty);
+    } else {
+      cart.push({ scentId, qty });
+    }
+    saveCart();
+    renderCart();
+    bumpCartBadge();
+    if (!silentToast) {
+      showToast(`已加入「${item.name} × ${qty}」`);
+    }
+  };
+
+  const updateCartItemQty = (scentId, delta) => {
+    const idx = cart.findIndex((e) => e.scentId === scentId);
+    if (idx === -1) return;
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) {
+      cart.splice(idx, 1);
+    }
+    saveCart();
+    renderCart();
+  };
+
+  const removeCartItem = (scentId) => {
+    cart = cart.filter((e) => e.scentId !== scentId);
+    saveCart();
+    renderCart();
+  };
+
+  const openCart = () => {
+    renderCart();
+    cartBackdrop?.classList.add("is-open");
+    cartBackdrop?.setAttribute("aria-hidden", "false");
+    cartDrawer?.classList.add("is-open");
+    cartDrawer?.setAttribute("aria-hidden", "false");
+    cartToggle?.setAttribute("aria-expanded", "true");
+    cartToast?.classList.remove("is-visible");
+  };
+
+  const closeCart = () => {
+    cartBackdrop?.classList.remove("is-open");
+    cartBackdrop?.setAttribute("aria-hidden", "true");
+    cartDrawer?.classList.remove("is-open");
+    cartDrawer?.setAttribute("aria-hidden", "true");
+    cartToggle?.setAttribute("aria-expanded", "false");
+  };
+
+  cartToggle?.addEventListener("click", () => {
+    const isOpen = cartDrawer?.classList.contains("is-open");
+    if (isOpen) closeCart();
+    else openCart();
+  });
+  cartClose?.addEventListener("click", closeCart);
+  cartBackdrop?.addEventListener("click", closeCart);
+  cartBrowseLink?.addEventListener("click", closeCart);
+  ctaOpenCart?.addEventListener("click", openCart);
+  cartToastOpen?.addEventListener("click", openCart);
+
+  spotlightAddCartBtn?.addEventListener("click", () => {
+    addToCart(activeScentId, spotlightQty);
+    updateSpotlightQty(1);
+  });
+
+  document.querySelectorAll("[data-quick-add]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      addToCart(btn.getAttribute("data-quick-add"), 1, { silentToast: true });
+    });
+  });
+
+  cartItemsList?.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const id = btn.dataset.scentId;
+    if (action === "inc") updateCartItemQty(id, 1);
+    else if (action === "dec") updateCartItemQty(id, -1);
+    else if (action === "remove") removeCartItem(id);
+  });
+
+  cartClearBtn?.addEventListener("click", () => {
+    cart = [];
+    saveCart();
+    renderCart();
+  });
+
+  // 11. Checkout & Conservation Donation Modal (Powered by Cart!)
   const reserveModal = document.getElementById("reserve-modal");
   const reserveDialog = reserveModal?.querySelector(".reserve-dialog");
   const reserveClose = document.getElementById("reserve-close");
   const reserveForm = document.getElementById("reserve-form");
-  const reserveEdition = document.getElementById("reserve-edition");
-  const reserveQty = document.getElementById("reserve-qty");
+  const checkoutItemsList = document.getElementById("checkout-items-list");
+  const checkoutBackCart = document.getElementById("checkout-back-cart");
   const reserveName = document.getElementById("reserve-name");
   const reserveContact = document.getElementById("reserve-contact");
   const summaryTotal = document.getElementById("summary-total");
@@ -467,33 +744,45 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const updateCheckoutSummary = () => {
-    if (!reserveEdition || !reserveQty) return;
-    const selectedOpt = reserveEdition.options[reserveEdition.selectedIndex];
-    const unitPrice = Number(selectedOpt?.dataset.price || 1280);
-    const qty = Number(reserveQty.value || 1);
-    const total = unitPrice * qty;
-    const donation = Math.round(total * 0.05);
+    const { totalPrice, donation } = getCartTotals();
     const charity = getSelectedCharity();
 
-    if (summaryTotal) summaryTotal.textContent = `NT$ ${total.toLocaleString()}`;
+    if (checkoutItemsList) {
+      checkoutItemsList.innerHTML = cart
+        .map((entry) => {
+          const item = SCENTS_CATALOG[entry.scentId];
+          const lineTotal = item.price * entry.qty;
+          return `
+            <li>
+              <span class="checkout-item-left">
+                <span class="scent-dot" style="--dot-color: ${item.dotColor};"></span>
+                <span>${item.name} × ${entry.qty} 顆</span>
+              </span>
+              <span class="checkout-item-price">NT$ ${lineTotal.toLocaleString()}</span>
+            </li>
+          `;
+        })
+        .join("");
+    }
+
+    if (summaryTotal) summaryTotal.textContent = `NT$ ${totalPrice.toLocaleString()}`;
     if (summaryDonateAmt) summaryDonateAmt.textContent = `NT$ ${donation.toLocaleString()}`;
     if (summaryCharity) summaryCharity.textContent = charity;
   };
 
-  reserveEdition?.addEventListener("change", updateCheckoutSummary);
-  reserveQty?.addEventListener("change", updateCheckoutSummary);
   reserveForm?.querySelectorAll('input[name="charity"]').forEach((radio) => {
     radio.addEventListener("change", updateCheckoutSummary);
   });
 
-  const openReserve = (scentName) => {
+  const openCheckoutModal = () => {
+    if (cart.length === 0) {
+      openCart();
+      return;
+    }
+    closeCart();
     if (reserveForm) reserveForm.hidden = false;
     if (reserveSuccess) reserveSuccess.hidden = true;
     if (reserveDialog) reserveDialog.scrollTop = 0;
-    if (reserveEdition && scentName) {
-      const match = Array.from(reserveEdition.options).find((o) => o.value === scentName);
-      if (match) reserveEdition.value = scentName;
-    }
     updateCheckoutSummary();
     reserveModal?.classList.add("is-open");
     reserveModal?.setAttribute("aria-hidden", "false");
@@ -504,11 +793,10 @@ document.addEventListener("DOMContentLoaded", () => {
     reserveModal?.setAttribute("aria-hidden", "true");
   };
 
-  document.querySelectorAll(".reserve-trigger").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const chosenScent = btn.getAttribute("data-scent") || spotlightCheckoutBtn?.dataset.scent;
-      openReserve(chosenScent);
-    });
+  cartCheckoutBtn?.addEventListener("click", openCheckoutModal);
+  checkoutBackCart?.addEventListener("click", () => {
+    closeReserve();
+    openCart();
   });
 
   reserveClose?.addEventListener("click", closeReserve);
@@ -519,34 +807,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
   reserveForm?.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (cart.length === 0) return;
+
     const who = reserveName?.value.trim() || "森友";
-    const chosen = reserveEdition?.value || "霧曉苔徑 Misty Moss Trail";
-    const qty = Number(reserveQty?.value || 1);
-    const selectedOpt = reserveEdition?.options[reserveEdition.selectedIndex];
-    const total = Number(selectedOpt?.dataset.price || 1280) * qty;
-    const donation = Math.round(total * 0.05);
     const contact = reserveContact?.value.trim() || "";
     const charity = getSelectedCharity();
+    const { totalQty, totalPrice, donation } = getCartTotals();
+    const itemsSummary = cart
+      .map((entry) => `${SCENTS_CATALOG[entry.scentId].name} × ${entry.qty}`)
+      .join("、");
+
+    // Clear cart after successful checkout
+    cart = [];
+    saveCart();
+    renderCart();
 
     reserveForm.hidden = true;
     if (reserveSuccess) reserveSuccess.hidden = false;
     if (reserveDialog) reserveDialog.scrollTop = 0;
     if (reserveSuccessMsg) {
       reserveSuccessMsg.textContent =
-        `${who} 您好，已完成「${chosen} × ${qty} 顆」（總計 NT$ ${total.toLocaleString()}）的收藏結帳！我們已同步提撥 NT$ ${donation.toLocaleString()} 捐贈予「${charity}」，後續出貨與捐款收據資訊將寄送至 ${contact}。`;
+        `${who} 您好，已完成「${itemsSummary}」（共 ${totalQty} 顆，總計 NT$ ${totalPrice.toLocaleString()}）的收藏結帳！我們已同步提撥 NT$ ${donation.toLocaleString()} 捐贈予「${charity}」，後續出貨與捐款收據資訊將寄送至 ${contact}。`;
     }
     if (reserveThanksQuote) {
       reserveThanksQuote.textContent = CHARITY_THANKS[charity] || CHARITY_THANKS["台灣猛禽研究會"];
     }
     reserveForm.reset();
-    updateCheckoutSummary();
   });
 
-  // Escape key closes active modals
+  // Initial cart render (restores any persisted items from localStorage)
+  renderCart();
+
+  // Escape key closes active modals & drawer
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeLightbox();
       closeReserve();
+      closeCart();
     }
   });
 });
